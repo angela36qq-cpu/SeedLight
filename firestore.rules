@@ -4,7 +4,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email == "angelaqq36@gmail.com";
+        && request.auth.token.email == "angela36qq@gmail.com";
     }
     // 計畫：公開只能讀「已通過」的；提案人讀自己的；管理員全部
     match /submissions/{id} {
