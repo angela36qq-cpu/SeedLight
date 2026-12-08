@@ -1,6 +1,6 @@
 // 到 Firebase 控制台「專案設定 → 您的應用程式 → SDK 設定」複製設定值貼到下面
 export const firebaseConfig = {
-  apiKey: "AIzaSyB8TVXkTK2E6be2Cx3PmxYKWZTYMUEZEoQY",
+  apiKey: "AIzaSyB8TVXkTK2E6be2Cx3PmxYKWZTYMUEZEoQ",
   authDomain: "seedlight-322ff.firebaseapp.com",
   projectId: "seedlight-322ff",
   storageBucket: "seedlight-322ff.firebasestorage.app",
