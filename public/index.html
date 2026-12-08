@@ -5,66 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>種子站 SeedLight｜公益計畫募資</title>
 <style>
-:root{--bg:#fff;--sf:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--br:#1f3a5f;--bi:#fff;--ac:#b8892b;--soft:#f3f4f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--sf:#171a20;--ink:#f3f4f6;--mut:#9ca3af;--line:#2a2f38;--br:#8fb4e3;--bi:#0f1115;--soft:#1e222a}}
-:root[data-theme="dark"]{--bg:#0f1115;--sf:#171a20;--ink:#f3f4f6;--mut:#9ca3af;--line:#2a2f38;--br:#8fb4e3;--bi:#0f1115;--soft:#1e222a}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0}
-.logo{font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--br)}
-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-nav button{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:99px;cursor:pointer}
-nav button:hover{background:var(--soft)}nav button.on{background:var(--ink);color:var(--bg)}
-.who{font-size:13px;color:var(--mut);margin-left:8px}
-.btn{border:0;cursor:pointer;background:var(--br);color:var(--bi);padding:11px 24px;border-radius:99px;font:inherit;font-weight:700}
-.btn.g{background:var(--soft);color:var(--ink)}
+:root{--bg:#f6f7f9;--sf:#fff;--ink:#14202b;--mut:#5f6b76;--line:#e3e7ec;--br:#0f3d5e;--bi:#fff;--ac:#e0a526;--soft:#eef2f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1319;--sf:#151c24;--ink:#eef2f6;--mut:#9aa7b4;--line:#243040;--br:#7fb2dc;--bi:#0b1117;--soft:#1b2430}}
+:root[data-theme="dark"]{--bg:#0e1319;--sf:#151c24;--ink:#eef2f6;--mut:#9aa7b4;--line:#243040;--br:#7fb2dc;--bi:#0b1117;--soft:#1b2430}
+*{box-sizing:border-box}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:11}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--sf);border-bottom:1px solid var(--line);margin:0 -24px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.logo small{display:block;font-size:10.5px;letter-spacing:2px;color:var(--mut);font-weight:600;line-height:1.1}
+.mk{width:34px;height:34px;border-radius:9px;background:var(--br);color:var(--bi);display:grid;place-items:center;font-size:18px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--soft);color:var(--ink)}nav button.on{color:var(--br);background:var(--soft)}
+.who{font-size:13px;color:var(--mut);margin:0 6px 0 10px}
+.btn{border:0;cursor:pointer;background:var(--br);color:var(--bi);padding:11px 24px;border-radius:10px;font:inherit;font-weight:700;font-size:15px}
+.btn.sm{padding:8px 18px;font-size:14px;margin-left:8px}.btn.g{background:var(--soft);color:var(--ink)}
+.btn.ac{background:var(--ac);color:#1b1b1b}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn:disabled{opacity:.6;cursor:default}
 .mini{border:0;background:var(--soft);color:var(--ink);border-radius:8px;padding:3px 10px;margin-left:4px;cursor:pointer;font:inherit;font-size:13px}
-.hero{text-align:left;padding:26px 0 2px}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;line-height:1.3;font-weight:800}.hero h1 span{color:var(--br)}.hero p{color:var(--mut);max-width:560px;margin:0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
-.chip{border:0;background:var(--soft);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}.chip.on{background:var(--ink);color:var(--bg)}
-.grid{columns:4 230px;column-gap:16px}
-.card{break-inside:avoid;margin:0 0 20px;cursor:pointer;display:block;background:none;border:0}
-.card:hover .cov{filter:brightness(.92)}
-.cov{width:100%;height:auto;max-height:360px;object-fit:cover;display:block;border-radius:16px;transition:filter .15s}
-.ph{height:170px;background:linear-gradient(135deg,var(--soft),var(--line));font-size:0}
-.card:nth-child(3n+1) .ph{height:240px}.card:nth-child(3n+2) .ph{height:190px}
-.box .cov{border-radius:0}
-.cb{padding:10px 4px 0;display:flex;flex-direction:column;gap:6px}.cb h3{margin:0;font-size:16px;line-height:1.4}.cb p{margin:0;font-size:13.5px}
-.tag{align-self:flex-start;background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;margin-right:4px}.demo{background:var(--ac);color:#fff}
-.mut{color:var(--mut)}.bar{height:5px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--br)}
-.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}.rw{font-size:12.5px;color:var(--br);font-weight:600}
-form,.panel{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px;margin:16px 0;max-width:760px}
+.hero{margin-top:24px;border-radius:24px;padding:56px 44px 34px;color:#fff;background:radial-gradient(900px 300px at 85% -10%,rgba(224,165,38,.28),transparent 60%),linear-gradient(135deg,#0b2f4a,#14577a)}
+.hk{display:inline-block;font-size:13px;font-weight:700;letter-spacing:2px;padding:4px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;margin:0 0 12px;font-weight:800;letter-spacing:.5px}
+.hero p{max-width:600px;margin:0 0 24px;color:rgba(255,255,255,.85);font-size:17px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:38px}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.hstat b{display:block;font-size:24px;line-height:1.3}.hstat span{font-size:13px;color:rgba(255,255,255,.75)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0 8px}
+.hw{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:22px}
+.hw i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--br);font-style:normal;font-weight:800;margin-bottom:10px}
+.hw h3{margin:0 0 4px;font-size:17px}.hw p{margin:0;color:var(--mut);font-size:14.5px}
+.sh{margin:40px 0 6px}.sh h2{font-size:24px;margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:7px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}.chip.on{background:var(--br);color:var(--bi);border-color:var(--br)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,61,94,.14)}
+.cov{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--soft),var(--line))}.ph span{font-size:26px;font-weight:800;letter-spacing:4px;color:var(--mut);opacity:.55}
+.box .cov{aspect-ratio:auto;border-radius:0}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}.cb h3{margin:0;font-size:18px;line-height:1.4}.cb p{margin:0;font-size:14px}
+.cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;background:var(--soft);color:var(--br);font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;margin-right:6px}
+.mut{color:var(--mut)}.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--br);border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.meta b{color:var(--ink)}.rw{font-size:13px;color:var(--br);font-weight:600;border-top:1px solid var(--line);padding-top:9px}
+.empty{background:var(--sf);border:1px dashed var(--line);border-radius:16px;padding:44px 20px;text-align:center;display:grid;gap:10px;justify-items:center}.empty h3{margin:0}.empty p{margin:0}
+.cta{margin:48px 0 0;border-radius:20px;padding:38px 30px;text-align:center;background:var(--soft)}.cta h2{margin:0 0 6px;font-size:24px}.cta p{margin:0 0 18px;color:var(--mut)}
+form,.panel{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px;margin:20px 0;max-width:780px}
 label{display:grid;gap:5px;font-size:14px;font-weight:600}
-input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--br);border-color:transparent}
 input[type=checkbox]{width:auto}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}.hero{padding:36px 22px 24px}}
 .pays{display:flex;gap:12px;flex-wrap:wrap}.pays label{display:flex;gap:6px;align-items:center;font-weight:400}
-.blk{border:1px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}.bh{display:flex;justify-content:space-between;align-items:center}
+.blk{border:1px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}.bh{display:flex;justify-content:space-between;align-items:center}
 .thumb{max-width:160px;border-radius:10px;display:block;margin-bottom:6px}.err{color:#b91c1c;margin:0}.ok{color:var(--br);font-weight:700;margin:0}
 .add{display:flex;gap:8px;flex-wrap:wrap}.add select{width:auto}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:16px;z-index:20;overflow:auto}.modal.open{display:flex}
-.box{background:var(--sf);border-radius:24px;max-width:660px;width:100%;overflow:hidden;position:relative;margin:auto}
-.box .in{padding:24px}.x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--sf);color:var(--ink);font-size:22px;cursor:pointer}
-.vb{margin:20px 0}.vb h3{margin:0 0 6px;font-size:18px}.pre{white-space:pre-wrap;margin:0}.full{width:100%;border-radius:14px}figcaption{font-size:13px;color:var(--mut)}figure{margin:20px 0}
-.stat{background:var(--soft);border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:30px;color:var(--br)}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.62);display:none;align-items:flex-start;justify-content:center;padding:16px;z-index:20;overflow:auto}.modal.open{display:flex}
+.box{background:var(--sf);border-radius:20px;max-width:680px;width:100%;overflow:hidden;position:relative;margin:auto}
+.box .in{padding:26px}.x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--sf);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vb{margin:22px 0}.vb h3{margin:0 0 6px;font-size:18px}.pre{white-space:pre-wrap;margin:0}.full{width:100%;border-radius:12px}figcaption{font-size:13px;color:var(--mut)}figure{margin:22px 0}
+.stat{background:var(--soft);border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:32px;color:var(--br)}
 .tl{list-style:none;padding:0 0 0 14px;border-left:3px solid var(--line)}.tl li{margin:0 0 8px}.tl b{display:block;color:var(--br);font-size:13px}
 .hb{display:grid;grid-template-columns:90px 1fr 50px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.hb div{background:var(--soft);border-radius:99px;height:12px;overflow:hidden}.hb i{display:block;height:100%}.hb em{font-style:normal;text-align:right}
 .pie{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pie i{width:130px;height:130px;border-radius:50%;display:block}.pie ul{list-style:none;margin:0;padding:0;font-size:14px}.pie s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
-.pledge{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:10px}
+.pledge{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:10px}
 .note{font-size:13px;color:var(--mut);border-left:3px solid var(--ac);padding-left:10px}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-footer{margin:44px 0 30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);text-align:left}
+footer{margin:56px -24px 0;padding:30px 24px 40px;background:var(--sf);border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+.fg{max-width:1112px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:30px}@media(max-width:700px){.fg{grid-template-columns:1fr}}
+.fg b{color:var(--ink);display:block;margin-bottom:4px}.fg p{margin:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#7f1d1d;color:#fff;padding:12px 18px;border-radius:12px;max-width:90vw;z-index:30;display:none;font-size:14px}#toast.show{display:block}
 </style>
 </head>
 <body>
 <div class="w">
-<header><div class="logo">種子站 SEEDLIGHT</div><nav id="nav"></nav></header>
+<header><div class="logo"><span class="mk">S</span><span>種子站<small>SEEDLIGHT</small></span></div><nav id="nav"></nav></header>
 <main id="app"><p class="mut">載入中…</p></main>
-<footer>本站僅提供公益計畫的資訊展示與贊助意向登記，贊助不保證任何報酬。公開募款請遵守相關法規。（示範版本）</footer>
+<footer><div class="fg"><div><b>種子站 SeedLight</b><p>協助公益計畫被看見，也讓支持者看得清楚。</p></div><div><b>注意事項</b><p>本站僅提供公益計畫的資訊展示與贊助意向登記，贊助不保證任何報酬。公開募款請遵守相關法規。目前尚未串接金流，贊助僅為意向登記。</p></div></div></footer>
 </div>
+<div id="toast"></div>
 <div class="modal" id="md"><div class="box" id="mb"></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -102,9 +124,9 @@ if(b.t==="chart")return chart(b);return null}
 
 /* ---------- views ---------- */
 function card(p){var r=raised(p.id),pc=p.goal?Math.min(100,Math.round(r/p.goal*100)):0,d=days(p.deadline);
-return h("div",{class:"card",onclick:function(){openP(p,true)}},okUrl(p.cover)?h("img",{src:p.cover,class:"cov",alt:""}):h("div",{class:"cov ph"}),
-h("div",{class:"cb"},h("div",{},h("span",{class:"tag"},p.cat+" · "+p.stage),p.demo&&h("span",{class:"tag demo"},"範例")),h("h3",{},p.title),h("p",{class:"mut"},p.summary),
-h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"meta"},h("span",{},money(r)+" / "+money(p.goal)),h("span",{},pc+"%"+(d!=null?" · "+(d>0?"剩 "+d+" 天":"已截止"):""))),
+return h("div",{class:"card",onclick:function(){openP(p,true)}},okUrl(p.cover)?h("img",{src:p.cover,class:"cov",alt:""}):h("div",{class:"cov ph"},h("span",{},p.cat)),
+h("div",{class:"cb"},h("div",{},h("span",{class:"tag"},p.cat),h("span",{class:"tag"},p.stage)),h("h3",{},p.title),h("p",{class:"mut cl"},p.summary),
+h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"meta"},h("span",{},"已募 ",h("b",{},money(r))),h("span",{},pc+"%"+(d!=null?" · "+(d>0?"剩 "+d+" 天":"已截止"):""))),
 p.reward&&h("div",{class:"rw"},"回報："+p.reward)))}
 function openP(p,pledge){var r=raised(p.id),pc=p.goal?Math.min(100,Math.round(r/p.goal*100)):0,d=days(p.deadline);
 var c=h("div",{class:"in"},h("span",{class:"tag"},p.cat+" · "+p.stage),h("h2",{style:"margin:8px 0 4px"},p.title),h("p",{class:"mut",style:"margin:0 0 10px"},"提案人："+(p.authorName||"匿名")+"　"+p.summary),
@@ -120,10 +142,15 @@ if(!user){er.textContent="請先登入後再贊助";er.hidden=false;return}bt.di
 addDoc(collection(fdb,"pledges"),{donorId:user.uid,pid:p.id,amount:a,method:pm.value,name:an.checked?"匿名":(me.name||"匿名"),msg:msg.value.slice(0,200),at:Date.now()}).then(function(){ok.textContent="謝謝你！已記錄你的贊助意向。";ok.hidden=false}).catch(function(){er.textContent="送出失敗，可能尚未取得寫入權限。";er.hidden=false;bt.disabled=false})}},"我要贊助");
 return h("div",{class:"pledge vb"},h("h3",{style:"margin:0"},"支持這個計畫"),h("label",{},"贊助金額（新台幣）",ai),h("label",{},"付款方式",pm),h("label",{style:"display:flex;gap:6px;font-weight:400"},an,"匿名贊助"),msg,bt,ok,er,h("p",{class:"note",style:"margin:0"},"目前尚未串接真實金流，這裡先登記贊助意向，付款資訊之後由提案人或平台聯繫。"))}
 
-function browse(){var L=P.filter(function(p){return cat==="全部"||p.cat===cat}).sort(function(a,b){return(b.approvedAt||0)-(a.approvedAt||0)});
-return[h("div",{class:"hero"},h("h1",{},"匯聚善意，",h("span",{},"支持需要的人")),h("p",{},"瀏覽經平台審核的公益計畫，以適合自己的金額支持你關心的議題。")),
-h("div",{class:"chips"},CATS.map(function(c){return h("button",{class:"chip"+(c===cat?" on":""),onclick:function(){cat=c;render()}},c)})),
-L.length?h("div",{class:"grid"},L.map(card)):h("p",{class:"mut"},"這個類別還沒有已發布的計畫。")]}
+function hst(n,l){return h("div",{class:"hstat"},h("b",{},n),h("span",{},l))}
+function browse(){var L=P.filter(function(p){return cat==="全部"||p.cat===cat}).sort(function(a,b){return(b.approvedAt||0)-(a.approvedAt||0)}),tot=PL.reduce(function(a,x){return a+(+x.amount||0)},0);
+return[h("section",{class:"hero"},h("div",{class:"hk"},"公益計畫募資平台"),h("h1",{},"讓善意，精準抵達需要的地方"),h("p",{},"每個計畫都經過平台審核。瀏覽、了解並支持你關心的議題。"),
+h("div",{class:"hbtns"},h("button",{class:"btn ac",onclick:function(){document.getElementById("list").scrollIntoView({behavior:"smooth"})}},"瀏覽計畫"),h("button",{class:"btn ghost",onclick:function(){go("new")}},"提交我的計畫")),
+h("div",{class:"hstats"},hst(String(P.length),"已發布計畫"),hst(money(tot),"累計贊助意向"),hst(String(PL.length),"贊助人次"))),
+h("section",{class:"how"},[["1","提案人提交","填寫計畫內容、目標金額與回報方式，並可自由加入圖表與圖片。"],["2","平台審核","每個計畫都需經過審核才會公開，降低不實資訊的風險。"],["3","公開募資","支持者瀏覽並贊助，提案人說明資金用途與成果。"]].map(function(x){return h("div",{class:"hw"},h("i",{},x[0]),h("h3",{},x[1]),h("p",{},x[2]))})),
+h("div",{id:"list",class:"sh"},h("h2",{},"募資中的計畫"),h("div",{class:"chips"},CATS.map(function(c){return h("button",{class:"chip"+(c===cat?" on":""),onclick:function(){cat=c;render()}},c)}))),
+L.length?h("div",{class:"grid"},L.map(card)):h("div",{class:"empty"},h("h3",{},"目前還沒有已發布的計畫"),h("p",{class:"mut"},"成為第一個提交計畫的人。"),h("button",{class:"btn",onclick:function(){go("new")}},"提交計畫")),
+h("section",{class:"cta"},h("h2",{},"你也有想推動的公益計畫嗎？"),h("p",{},"使用 Google 帳號登入後即可提交，審核通過就會公開。"),h("button",{class:"btn",onclick:function(){go("new")}},"提交計畫"))]}
 function mv(i,d){var j=i+d,b=draft.blocks;if(j<0||j>=b.length)return;var t=b[i];b[i]=b[j];b[j]=t;drawB()}
 function imgField(o,k){var box=h("div"),draw=function(){box.replaceChildren(o[k]?h("img",{src:o[k],class:"thumb",alt:""}):h("span",{class:"mut"},"尚未上傳"),h("input",{type:"file",accept:"image/*",onchange:function(e){var f=e.target.files[0];if(!f)return;shrink(f).then(function(u){o[k]=u;draw()}).catch(function(){box.append(h("p",{class:"err"},"圖片處理失敗或檔案過大，請換一張"))})}}))};draw();return box}
 function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var r=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var q=.8,d=c.toDataURL("image/jpeg",q);while(d.length>160000&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}d.length>160000?no():ok(d)};im.onerror=no;im.src=u})}
@@ -162,14 +189,17 @@ h("div",{class:"li"},h("button",{class:"btn g",onclick:function(){openP(p,false)
 h("div",{class:"li"},rs,h("button",{class:"btn g",onclick:function(){if(!rs.value.trim()){rs.focus();return}updateDoc(doc(fdb,"submissions",p.id),{status:"rejected",reason:rs.value.trim()})}},"退回")))}):h("p",{class:"mut"},"目前沒有等待審核的計畫。")]}
 function render(){var a=$("#app");
 var nav=[["browse","瀏覽計畫"],["new","提交計畫"],["mine","我的提案"]];if(isAdmin)nav.push(["review","審核"+(pd().length?"（"+pd().length+"）":"")]);
-$("#nav").replaceChildren.apply($("#nav"),nav.map(function(n){return h("button",{class:view===n[0]?"on":"",onclick:function(){go(n[0])}},n[1])}).concat(user?[h("span",{class:"who"},me.name),h("button",{onclick:function(){signOut(auth)}},"登出")]:[h("button",{class:"on",onclick:signIn},"Google 登入")]));
+$("#nav").replaceChildren.apply($("#nav"),nav.map(function(n){return h("button",{class:view===n[0]?"on":"",onclick:function(){go(n[0])}},n[1])}).concat(user?[h("span",{class:"who"},me.name),h("button",{onclick:function(){signOut(auth)}},"登出")]:[h("button",{class:"btn sm",onclick:signIn},"Google 登入")]));
 if(!ready){return}
 
 if(view==="new"){if(!user){a.dataset.v="";a.replaceChildren(loginPanel());return}if(a.dataset.v==="new")return;a.dataset.v="new";a.replaceChildren(newForm());return}
 a.dataset.v="";a.replaceChildren.apply(a,view==="mine"?mine():view==="review"&&isAdmin?review():browse())}
 function go(v){view=v;$("#app").dataset.v="";render()}
 function loginPanel(){return h("div",{class:"panel"},h("h2",{style:"margin:0"},"請先登入"),h("p",{class:"mut",style:"margin:0"},"使用 Google 帳號登入後，即可提交計畫與贊助。"),h("button",{class:"btn",onclick:signIn},"使用 Google 登入"))}
-function signIn(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(){})}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(window._tt);window._tt=setTimeout(function(){t.className=""},12000)}
+function signIn(){var pv=new GoogleAuthProvider();pv.setCustomParameters({prompt:"select_account"});
+signInWithPopup(auth,pv).catch(function(e){var c=(e&&e.code)||"",M={"auth/popup-blocked":"瀏覽器擋住了登入視窗，請允許此網站的彈出視窗後再試一次。","auth/popup-closed-by-user":"登入視窗被關閉了，請再試一次。","auth/cancelled-popup-request":"登入視窗被關閉了，請再試一次。","auth/unauthorized-domain":"這個網域尚未授權：請到 Firebase 的 Authentication → 設定 → 已授權網域，加入目前網站的網域。","auth/operation-not-allowed":"尚未啟用 Google 登入：請到 Firebase 的 Authentication → 登入方式，啟用 Google。","auth/network-request-failed":"網路連線失敗，或 firebase-config.js 的 authDomain 設定有誤。","auth/invalid-api-key":"firebase-config.js 的 apiKey 不正確。","auth/internal-error":"Firebase 設定可能有誤，請檢查 firebase-config.js。"};
+toast((M[c]||"登入失敗")+(c?"（"+c+"）":""))})}
 var unsubs=[];
 function listen(q,set){unsubs.push(onSnapshot(q,function(sn){set(sn.docs.map(function(d){return Object.assign({id:d.id},d.data())}));render()},function(){}))}
 onAuthStateChanged(auth,function(u){unsubs.forEach(function(f){f()});unsubs=[];user=u;me={id:u?u.uid:null,name:u?(u.displayName||u.email):""};isAdmin=!!u&&u.emailVerified===true&&u.email===ADMIN_EMAIL;MY=[];PDR=[];
