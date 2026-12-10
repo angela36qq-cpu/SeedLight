@@ -207,7 +207,7 @@ $("#nav").replaceChildren.apply($("#nav"),nav.map(function(n){return h("button",
 if(!ready){return}
 
 if(view==="new"){if(!user){a.dataset.v="";a.replaceChildren(loginPanel());return}if(a.dataset.v==="new")return;a.dataset.v="new";a.replaceChildren(newForm());return}
-a.dataset.v="";a.replaceChildren.apply(a,view==="mine"?mine():view==="review"&&isAdmin?review():browse())}
+a.dataset.v="";a.replaceChildren.apply(a,[].concat.apply([],view==="mine"?mine():view==="review"&&isAdmin?review():browse()))}
 function go(v){view=v;$("#app").dataset.v="";render()}
 function loginPanel(){return h("div",{class:"panel"},h("h2",{style:"margin:0"},"請先登入"),h("p",{class:"mut",style:"margin:0"},"使用 Google 帳號登入後，即可提交計畫與贊助。"),h("button",{class:"btn",onclick:signIn},"使用 Google 登入"))}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(window._tt);window._tt=setTimeout(function(){t.className=""},12000)}
