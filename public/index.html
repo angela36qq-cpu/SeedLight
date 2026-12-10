@@ -186,7 +186,7 @@ if(!d.title.trim()||!d.summary.trim()||!(+d.goal>0)||!d.deadline||!d.pay.length)
 if(!user){er.textContent="請先登入後再提交。";er.hidden=false;return}
 var rec={title:d.title.trim(),cover:d.cover,summary:d.summary.trim(),cat:d.cat,stage:d.stage,goal:+d.goal,deadline:d.deadline,pay:d.pay,reward:d.reward.trim(),blocks:d.blocks,authorId:user.uid,authorName:user.displayName||"",status:"pending",at:Date.now()};
 if(JSON.stringify(rec).length>900000){er.textContent="圖片太多或太大，請減少圖片數量。";er.hidden=false;return}
-addDoc(collection(fdb,"submissions"),rec).then(function(){ok.textContent="已送出，待審核通過後才會公開。可在「我的提案」查看進度。";ok.hidden=false;f.querySelector("button[type=submit]").disabled=true}).catch(function(){er.textContent="送出失敗，可能尚未取得寫入權限。";er.hidden=false})}},
+addDoc(collection(fdb,"submissions"),rec).then(function(){ok.textContent="已送出，待審核通過後才會公開。可在「我的提案」查看進度。";ok.hidden=false;f.querySelector("button[type=submit]").disabled=true}).catch(function(e){er.textContent="送出失敗："+((e&&e.code)||"unknown")+"（"+((e&&e.message)||"")+"）";er.hidden=false})}},
 h("h2",{style:"margin:0"},"提交公益計畫"),
 inp("title","計畫名稱",{maxlength:"40"}),h("label",{},"封面圖（選填）",imgField(d,"cover")),inp("summary","一句話介紹（60 字內）",{maxlength:"60"}),
 h("div",{class:"row"},opts("cat","服務對象或議題",CATS.slice(1)),opts("stage","目前階段",STAGES)),
