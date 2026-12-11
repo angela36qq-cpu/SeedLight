@@ -157,13 +157,18 @@ return h("div",{class:"card",onclick:function(){openP(p,true)}},okUrl(p.cover)?h
 h("div",{class:"cb"},h("div",{},h("span",{class:"tag"},p.cat),h("span",{class:"tag"},p.stage)),h("h3",{},p.title),h("p",{class:"mut cl"},p.summary),
 h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"meta"},h("span",{},"已募 ",h("b",{},money(r))),h("span",{},pc+"%"+(d!=null?" · "+(d>0?"剩 "+d+" 天":"已截止"):""))),
 p.reward&&h("div",{class:"rw"},"回報："+p.reward)))}
-function openP(p,pledge){var r=raised(p.id),pc=p.goal?Math.min(100,Math.round(r/p.goal*100)):0,d=days(p.deadline);
-var c=h("div",{class:"in"},h("span",{class:"tag"},p.cat+" · "+p.stage),h("h2",{style:"margin:8px 0 4px"},p.title),h("p",{class:"mut",style:"margin:0 0 10px"},"提案人："+(p.authorName||"匿名")+"　"+p.summary),
-h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"meta"},h("span",{},"已募 "+money(r)+" / 目標 "+money(p.goal)),h("span",{},pc+"%"+(d!=null?" · "+(d>0?"剩 "+d+" 天":"已截止"):""))),
-p.reward&&h("p",{class:"rw"},"贊助回報："+p.reward),(p.blocks||[]).map(vb),pledge?pledgeForm(p):null);
-$("#mb").replaceChildren(h("button",{class:"x",onclick:closeM,"aria-label":"關閉"},"×"),(p.cover&&okUrl(p.cover))?h("img",{src:p.cover,class:"cov",style:"height:200px",alt:""}):null,c);$("#md").classList.add("open")}
+function ps(a,b){return h("div",{},h("b",{},a),h("span",{},b))}
+function openP(p,pledge){var r=raised(p.id),pc=p.goal?Math.min(100,Math.round(r/p.goal*100)):0,d=days(p.deadline),n=PL.filter(function(x){return x.pid===p.id}).length;
+var cov=okUrl(p.cover)?h("div",{class:"pcv"},h("img",{class:"pbg",src:p.cover,alt:""}),h("img",{class:"pfg",src:p.cover,alt:""})):h("div",{class:"pcv ph"},h("span",{},p.cat));
+var back=h("button",{class:"pback",type:"button",onclick:function(){if(history.state&&history.state.pj)history.back();else closeM()}},"← 返回");
+var head=h("div",{class:"phead"},h("div",{},h("span",{class:"tag"},p.cat),h("span",{class:"tag"},p.stage)),h("h1",{},p.title),h("div",{class:"pby"},"提案人　"+(p.authorName||"匿名")),h("p",{class:"plead"},p.summary));
+var side=h("aside",{class:"pside"},h("div",{class:"pcard"},h("div",{class:"pamt"},money(r)),h("div",{class:"mut"},"已募集，目標 "+money(p.goal)),h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"pst"},ps(pc+"%","達成率"),ps(String(n),"贊助人次"),ps(d==null?"—":d>0?String(d):"0","剩餘天數")),p.reward?h("div",{class:"prw"},h("b",{},"贊助回報"),p.reward):null),pledge?pledgeForm(p):null);
+var blocks=(p.blocks||[]).map(vb).filter(Boolean);
+var main=h("div",{class:"pmain"},blocks.length?blocks:h("p",{class:"mut",style:"margin:0"},"提案人尚未補充詳細內容。"));
+$("#mb").replaceChildren(back,cov,h("div",{class:"pwrap"},head,h("div",{class:"pgrid"},main,side)));
+var m=$("#md");m.classList.add("open");m.scrollTop=0;if(!(history.state&&history.state.pj))history.pushState({pj:1},"")}
 function closeM(){$("#md").classList.remove("open")}
-$("#md").onclick=function(e){if(e.target===this)closeM()};
+window.addEventListener("popstate",function(){closeM()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
 function pledgeForm(p){var ai=h("input",{type:"number",min:"50",value:"500"}),pm=h("select",{},(p.pay&&p.pay.length?p.pay:PAYS).map(function(x){return h("option",{},x)})),an=h("input",{type:"checkbox"}),msg=h("textarea",{rows:2,placeholder:"給提案人的話（選填，會公開顯示）"}),ok=h("p",{class:"ok",hidden:true}),er=h("p",{class:"err",hidden:true});
 var bt=h("button",{class:"btn",type:"button",onclick:function(){var a=+ai.value;er.hidden=true;if(!(a>=50)){er.textContent="贊助金額至少 NT$ 50";er.hidden=false;return}
