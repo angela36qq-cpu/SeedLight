@@ -73,6 +73,12 @@ input[type=checkbox]{width:auto}
 .blk{border:1px dashed var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}.bh{display:flex;justify-content:space-between;align-items:center}
 .thumb{max-width:160px;border-radius:12px;display:block;margin-bottom:6px}.err{color:#b91c1c;margin:0}.ok{color:var(--br);font-weight:700;margin:0}
 .add{display:flex;gap:8px;flex-wrap:wrap}.add select{width:auto}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:16px}
+.kinds{display:flex;gap:6px;flex-wrap:wrap}
+.dr{display:flex;gap:8px;align-items:center}.dr input:not([type=color]){flex:1;min-width:0}
+input[type=color]{width:44px;height:40px;padding:3px;border-radius:12px;cursor:pointer;flex:none}
+.cprev{background:var(--solid);border:1px solid var(--line);border-radius:18px;padding:14px}.cprev .vb{margin:0}
+.cs{width:100%;height:auto;display:block;color:var(--ink)}
 .modal{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;overscroll-behavior:contain;background-color:var(--bg);background-image:radial-gradient(900px 620px at 0% 0%,var(--g1),transparent 62%),radial-gradient(800px 620px at 100% 8%,var(--g2),transparent 62%),radial-gradient(900px 700px at 90% 100%,var(--g3),transparent 62%),radial-gradient(700px 520px at 5% 92%,var(--g4),transparent 62%);background-attachment:fixed}.modal.open{display:block}
 .box{width:100%;min-height:100%}
 .pback{position:fixed;left:20px;top:calc(env(safe-area-inset-top,0px) + 16px);z-index:6;border:1px solid rgba(255,255,255,.6);background:var(--sf);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);padding:9px 20px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.14)}
@@ -139,11 +145,53 @@ var rows=function(s){return String(s||"").split("\n").map(function(x){return x.t
 var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
 
 /* ---------- block rendering ---------- */
-function chart(b){var d=rows(b.rows).map(function(r){return[r[0],parseFloat(r[1])]}).filter(function(r){return isFinite(r[1])&&r[1]>=0});if(!d.length)return null;
-var tot=d.reduce(function(a,r){return a+r[1]},0)||1,mx=Math.max.apply(null,d.map(function(r){return r[1]}))||1,box=h("div",{class:"vb"},b.title&&h("h3",{},b.title));
-if(b.kind==="pie"){var a=0,g=d.map(function(r,i){var s=a;a+=r[1]/tot*100;return COL[i%6]+" "+s+"% "+a+"%"}).join(",");
-box.append(h("div",{class:"pie"},h("i",{style:"background:conic-gradient("+g+")"}),h("ul",{},d.map(function(r,i){return h("li",{},h("s",{style:"background:"+COL[i%6]}),r[0]+" "+Math.round(r[1]/tot*100)+"%")}))))}
-else d.forEach(function(r,i){box.append(h("div",{class:"hb"},h("span",{},r[0]),h("div",{},h("i",{style:"width:"+(r[1]/mx*100)+"%;background:"+COL[i%6]})),h("em",{},String(r[1]))))});return box}
+var KINDS=[["bar","長條圖"],["pie","圓餅圖"],["line","折線圖"],["scatter","散點圖"],["hist","直方圖"],["box","箱型圖"]],CW=520,CH=260,ML=46,MR=14,MT=12,MB=34;
+function cc(c,i){return/^#[0-9a-fA-F]{6}$/.test(c||"")?c:COL[(i||0)%COL.length]}
+function num(v){return v===null||v===undefined||v===""?NaN:+v}
+function nums(t){return String(t||"").split(/[\s,，、;；]+/).filter(Boolean).map(Number).filter(isFinite)}
+function fmt(n){return Math.abs(n)>=1e4?n.toLocaleString("zh-TW"):String(+n.toFixed(2))}
+function cut(t){t=String(t||"");return t.length>6?t.slice(0,6)+"…":t}
+function S(t,a,tx){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a||{})e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;return e}
+function normC(b){if(typeof b.rows==="string")b.rows=rows(b.rows).map(function(r){return{l:r[0],v:parseFloat(r[1])}});b.rows=b.rows||[];b.pts=b.pts||[];b.groups=b.groups||[];b.vals=b.vals||"";return b}
+function plot(yl,yh,xt,draw){var s=S("svg",{viewBox:"0 0 "+CW+" "+CH,class:"cs",role:"img"}),pw=CW-ML-MR,ph=CH-MT-MB;if(yh<=yl)yh=yl+1;
+var Y=function(v){return MT+ph-(v-yl)/(yh-yl)*ph};
+for(var i=0;i<=4;i++){var v=yl+(yh-yl)*i/4,y=Y(v);s.append(S("line",{x1:ML,x2:CW-MR,y1:y,y2:y,stroke:"currentColor","stroke-opacity":".12"}),S("text",{x:ML-6,y:y+4,"text-anchor":"end","font-size":10,fill:"currentColor","fill-opacity":".65"},fmt(v)))}
+xt.forEach(function(t){s.append(S("text",{x:t[0],y:CH-MB+16,"text-anchor":"middle","font-size":10,fill:"currentColor","fill-opacity":".65"},t[1]))});
+draw(s,Y,pw,ph);return s}
+function cBar(b){var k=b.kind||"bar",d=b.rows.map(function(r,i){return{l:r.l,v:num(r.v),c:cc(r.c,i)}}).filter(function(r){return isFinite(r.v)&&r.v>=0});if(!d.length)return null;
+var tot=d.reduce(function(a,r){return a+r.v},0)||1,mx=Math.max.apply(null,d.map(function(r){return r.v}))||1;
+if(k==="pie"){var a=0,g=d.map(function(r){var s0=a;a+=r.v/tot*100;return r.c+" "+s0+"% "+a+"%"}).join(",");return h("div",{class:"pie"},h("i",{style:"background:conic-gradient("+g+")"}),h("ul",{},d.map(function(r){return h("li",{},h("s",{style:"background:"+r.c}),(r.l||"")+" "+Math.round(r.v/tot*100)+"%")})))}
+return h("div",{},d.map(function(r){return h("div",{class:"hb"},h("span",{},r.l||""),h("div",{},h("i",{style:"width:"+(r.v/mx*100)+"%;background:"+r.c})),h("em",{},fmt(r.v)))}))}
+function cLine(b){var d=b.rows.map(function(r){return{l:r.l,v:num(r.v)}}).filter(function(r){return isFinite(r.v)});if(!d.length)return null;
+var n=d.length,vs=d.map(function(r){return r.v}),step=Math.ceil(n/8),col=cc(b.color,0),pw=CW-ML-MR,X=function(i){return ML+(i+.5)/n*pw};
+return plot(Math.min(0,Math.min.apply(null,vs)),Math.max.apply(null,vs),d.map(function(r,i){return i%step?null:[X(i),cut(r.l)]}).filter(Boolean),function(s,Y){s.append(S("polyline",{points:d.map(function(r,i){return X(i)+","+Y(r.v)}).join(" "),fill:"none",stroke:col,"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"}));d.forEach(function(r,i){s.append(S("circle",{cx:X(i),cy:Y(r.v),r:3.5,fill:col}))})})}
+function cSc(b){var q=b.pts.map(function(p){return{x:num(p.x),y:num(p.y)}}).filter(function(p){return isFinite(p.x)&&isFinite(p.y)});if(!q.length)return null;
+var xs=q.map(function(p){return p.x}),ys=q.map(function(p){return p.y}),xl=Math.min.apply(null,xs),xh=Math.max.apply(null,xs),yl=Math.min.apply(null,ys),yh=Math.max.apply(null,ys),pw=CW-ML-MR;if(xh<=xl)xh=xl+1;var yp=(yh-yl||1)*.08;
+return plot(yl-yp,yh+yp,[0,1,2,3,4].map(function(i){return[ML+pw*i/4,fmt(xl+(xh-xl)*i/4)]}),function(s,Y){q.forEach(function(p){s.append(S("circle",{cx:ML+(p.x-xl)/(xh-xl)*pw,cy:Y(p.y),r:4.5,fill:cc(b.color,0),"fill-opacity":".75"}))})})}
+function cHist(b){var v=nums(b.vals);if(!v.length)return null;var n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),k=+b.bins>0?Math.min(40,Math.floor(b.bins)):Math.min(20,Math.max(3,Math.ceil(Math.log2(n))+1));if(mx<=mn)mx=mn+1;
+var w=(mx-mn)/k,c=new Array(k).fill(0);v.forEach(function(x){c[Math.min(k-1,Math.floor((x-mn)/w))]++});var top=Math.ceil(Math.max.apply(null,c)/4)*4||4,pw=CW-ML-MR;
+return plot(0,top,[0,1,2,3,4].map(function(i){return[ML+pw*i/4,fmt(mn+(mx-mn)*i/4)]}),function(s,Y){c.forEach(function(m,i){var y=Y(m);s.append(S("rect",{x:ML+i/k*pw+1,y:y,width:Math.max(1,pw/k-2),height:Y(0)-y,fill:cc(b.color,0),"fill-opacity":".85",rx:2}))})})}
+function qt(a,p){var i=(a.length-1)*p,f=Math.floor(i);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(i-f)}
+function cBox(b){var g=b.groups.map(function(x,i){return{l:x.l,a:nums(x.vals).sort(function(p,q){return p-q}),c:cc(x.c,i)}}).filter(function(x){return x.a.length});if(!g.length)return null;
+var all=[].concat.apply([],g.map(function(x){return x.a})),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pd=(mx-mn||1)*.08,n=g.length,pw=CW-ML-MR;
+return plot(mn-pd,mx+pd,g.map(function(x,i){return[ML+(i+.5)/n*pw,cut(x.l)]}),function(s,Y){g.forEach(function(x,i){var q1=qt(x.a,.25),m=qt(x.a,.5),q3=qt(x.a,.75),iq=q3-q1,lo=x.a.filter(function(v){return v>=q1-1.5*iq})[0],hi=x.a.filter(function(v){return v<=q3+1.5*iq}).pop(),cx=ML+(i+.5)/n*pw,bw=Math.min(56,pw/n*.5),st={stroke:x.c,"stroke-width":2};
+s.append(S("line",Object.assign({x1:cx,x2:cx,y1:Y(lo),y2:Y(hi)},st)),S("line",Object.assign({x1:cx-bw/4,x2:cx+bw/4,y1:Y(lo),y2:Y(lo)},st)),S("line",Object.assign({x1:cx-bw/4,x2:cx+bw/4,y1:Y(hi),y2:Y(hi)},st)),S("rect",{x:cx-bw/2,y:Y(q3),width:bw,height:Math.max(1,Y(q1)-Y(q3)),fill:x.c,"fill-opacity":".3",stroke:x.c,"stroke-width":2,rx:3}),S("line",Object.assign({x1:cx-bw/2,x2:cx+bw/2,y1:Y(m),y2:Y(m)},st)));
+x.a.forEach(function(v){if(v<lo||v>hi)s.append(S("circle",{cx:cx,cy:Y(v),r:3,fill:"none",stroke:x.c,"stroke-width":1.5}))})})})}
+function chart(b){normC(b);var f={bar:cBar,pie:cBar,line:cLine,scatter:cSc,hist:cHist,box:cBox}[b.kind||"bar"]||cBar,el=f(b);if(!el)return null;return h("div",{class:"vb"},b.title&&h("h3",{},b.title),el)}
+function chartEd(b){normC(b);var box=h("div",{style:"display:grid;gap:12px"}),prev=h("div",{class:"cprev"});
+function pv(){var c=chart(b);prev.replaceChildren(c||h("p",{class:"mut",style:"margin:0"},"填入資料後，這裡會即時顯示圖表。"))}
+function colorIn(o,k,i){return h("input",{type:"color",title:"選擇顏色",value:cc(o[k],i),oninput:function(e){o[k]=e.target.value;pv()}})}
+function numIn(o,k,ph){return h("input",{type:"number",step:"any",placeholder:ph,value:o[k]==null?"":o[k],oninput:function(e){o[k]=e.target.value===""?null:+e.target.value;pv()}})}
+function txtIn(o,k,ph){return h("input",{placeholder:ph,value:o[k]||"",oninput:function(e){o[k]=e.target.value;pv()}})}
+function listEd(arr,mk,row,lb){var w=h("div",{style:"display:grid;gap:8px"});function dr(){w.replaceChildren.apply(w,arr.map(function(o,i){return h("div",{class:"dr"},row(o,i),h("button",{type:"button",class:"mini",onclick:function(){arr.splice(i,1);dr();pv()}},"✕"))}).concat([h("button",{type:"button",class:"btn g",onclick:function(){arr.push(mk());dr();pv()}},lb)]))}dr();return w}
+function ui(){var k=b.kind||"bar",d;
+if(k==="bar"||k==="pie")d=listEd(b.rows,function(){return{l:"",v:null}},function(o,i){return[colorIn(o,"c",i),txtIn(o,"l","名稱"),numIn(o,"v","數值")]},"＋ 新增項目");
+else if(k==="line")d=h("div",{style:"display:grid;gap:10px"},h("label",{style:"display:flex;align-items:center;gap:10px"},colorIn(b,"color",0),"線條顏色"),listEd(b.rows,function(){return{l:"",v:null}},function(o){return[txtIn(o,"l","X 軸標籤（如：1月）"),numIn(o,"v","數值")]},"＋ 新增資料點"));
+else if(k==="scatter")d=h("div",{style:"display:grid;gap:10px"},h("label",{style:"display:flex;align-items:center;gap:10px"},colorIn(b,"color",0),"點的顏色"),listEd(b.pts,function(){return{x:null,y:null}},function(o){return[numIn(o,"x","X 值"),numIn(o,"y","Y 值")]},"＋ 新增資料點"));
+else if(k==="hist")d=h("div",{style:"display:grid;gap:10px"},h("label",{style:"display:flex;align-items:center;gap:10px"},colorIn(b,"color",0),"長條顏色"),h("label",{},"資料數值（用逗號或空白分隔）",h("textarea",{rows:3,placeholder:"例如：12, 15, 18, 22, 22, 30",oninput:function(e){b.vals=e.target.value;pv()}},b.vals||"")),h("label",{},"分組數（留空＝自動）",numIn(b,"bins","自動")));
+else d=listEd(b.groups,function(){return{l:"",vals:""}},function(o,i){return[colorIn(o,"c",i),txtIn(o,"l","組別名稱"),txtIn(o,"vals","數值，用逗號分隔")]},"＋ 新增一組");
+box.replaceChildren(h("label",{},"圖表標題",txtIn(b,"title","例如：資金用途")),h("div",{class:"kinds"},KINDS.map(function(x){return h("button",{type:"button",class:"chip"+(x[0]===k?" on":""),onclick:function(){b.kind=x[0];ui()}},x[1])})),d,prev);pv()}
+ui();return box}
 function vb(b){
 if(b.t==="text")return h("section",{class:"vb"},b.h&&h("h3",{},b.h),h("p",{class:"pre"},b.v||""));
 if(b.t==="image")return okUrl(b.src)?h("figure",{},h("img",{src:b.src,class:"full",alt:b.cap||""}),b.cap&&h("figcaption",{},b.cap)):null;
@@ -193,6 +241,7 @@ function mv(i,d){var j=i+d,b=draft.blocks;if(j<0||j>=b.length)return;var t=b[i];
 function imgField(o,k){var box=h("div"),draw=function(){box.replaceChildren(o[k]?h("img",{src:o[k],class:"thumb",alt:""}):h("span",{class:"mut"},"尚未上傳"),h("input",{type:"file",accept:"image/*",onchange:function(e){var f=e.target.files[0];if(!f)return;shrink(f).then(function(u){o[k]=u;draw()}).catch(function(){box.append(h("p",{class:"err"},"圖片處理失敗或檔案過大，請換一張"))})}}))};draw();return box}
 function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var r=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var q=.8,d=c.toDataURL("image/jpeg",q);while(d.length>160000&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}d.length>160000?no():ok(d)};im.onerror=no;im.src=u})}
 function blockEd(b,i){var T=BT[b.t],w=h("div",{class:"blk"},h("div",{class:"bh"},h("b",{},T.n),h("span",{},h("button",{type:"button",class:"mini",onclick:function(){mv(i,-1)}},"↑"),h("button",{type:"button",class:"mini",onclick:function(){mv(i,1)}},"↓"),h("button",{type:"button",class:"mini",onclick:function(){draft.blocks.splice(i,1);drawB()}},"刪除"))));
+if(b.t==="chart"){w.append(chartEd(b));return w}
 T.f.forEach(function(f){var k=f[0],inp;
 if(f[2]==="img")inp=imgField(b,k);
 else if(f[2]==="s")inp=h("select",{onchange:function(e){b[k]=e.target.value}},h("option",{value:"bar",selected:b[k]!=="pie"},"長條圖"),h("option",{value:"pie",selected:b[k]==="pie"},"圓餅圖"));
@@ -221,8 +270,7 @@ h("div",{class:"row"},inp("goal","目標金額（新台幣）",{type:"number",mi
 h("div",{},h("b",{style:"font-size:14px"},"接受的付款方式"),h("div",{class:"pays"},PAYS.map(function(x){return h("label",{},h("input",{type:"checkbox",checked:d.pay.indexOf(x)>=0,onchange:function(e){e.target.checked?d.pay.push(x):d.pay.splice(d.pay.indexOf(x),1)}}),x)}))),
 inp("reward","給贊助者的小回報（選填）",{placeholder:"例：孩子親手寫的感謝信、成果報告、小卡"}),
 h("h3",{style:"margin:6px 0 0"},"詳細內容"),h("p",{class:"mut",style:"margin:0"},"沒有固定格式：需要什麼就加什麼區塊（文字、圖片、圖表…），也可以先套用建議範本。"),
-h("div",{class:"add"},h("button",{type:"button",class:"btn g",onclick:function(){d.blocks=[["我們想幫助誰、為什麼"],["受助者的故事"],["我們怎麼做"]].map(function(x){return{t:"text",h:x[0],v:""}}).concat([{t:"chart",title:"資金用途",kind:"pie",rows:"項目A,40\n項目B,60"},{t:"text",h:"如何確保透明",v:""}]);drawB()}},"套用建議範本"),sel,h("button",{type:"button",class:"btn g",onclick:function(){var t=sel.value,b={t:t};if(t==="chart")b.kind="bar";d.blocks.push(b);drawB()}},"＋ 新增區塊")),
-h("div",{id:"blocks",style:"display:grid;gap:12px"}),h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},ed&&ed.status==="approved"?"送出修改審核":"送出審核"),ed&&ed.status==="approved"?null:h("button",{class:"btn g",type:"button",onclick:function(){save("draft")}},"儲存草稿")),er,ok);return f}
+h("div",{id:"blocks",style:"display:grid;gap:12px"}),h("div",{class:"addbar"},h("b",{style:"font-size:14px"},"新增："),Object.keys(BT).map(function(k){return h("button",{type:"button",class:"btn g",onclick:function(){var b={t:k};if(k==="chart"){b.kind="bar";b.rows=[{l:"項目 1",v:10},{l:"項目 2",v:20}]}d.blocks.push(b);drawB()}},BT[k].n)}),h("button",{type:"button",class:"btn ghost",onclick:function(){d.blocks=[["我們想幫助誰、為什麼"],["受助者的故事"],["我們怎麼做"]].map(function(x){return{t:"text",h:x[0],v:""}}).concat([{t:"chart",title:"資金用途",kind:"pie",rows:[{l:"項目A",v:40},{l:"項目B",v:60}]},{t:"text",h:"如何確保透明",v:""}]);drawB()}},"套用建議範本")),h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},ed&&ed.status==="approved"?"送出修改審核":"送出審核"),ed&&ed.status==="approved"?null:h("button",{class:"btn g",type:"button",onclick:function(){save("draft")}},"儲存草稿")),er,ok);return f}
 function mine(){if(!user)return[loginPanel()];var LB={draft:"草稿",pending:"待審核",approved:"已發布",rejected:"已退回"};return[h("h2",{},"我的提案"),MY.length?MY.slice().sort(function(a,b){return b.at-a.at}).map(function(p){var st=p.status;return h("div",{class:"panel"},h("div",{class:"li"},h("b",{},p.title||"（未命名草稿）"),h("span",{},h("span",{class:"tag"},LB[st]||st),p.hasEdit?h("span",{class:"tag"},"修改審核中"):null)),st==="rejected"?h("p",{class:"err",style:"margin:0"},"退回原因："+(p.reason||"（未填寫）")):null,!p.hasEdit&&p.editNote?h("p",{class:"err",style:"margin:0"},"修改申請被退回："+p.editNote):null,h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn g",onclick:function(){go("new",p)}},st==="approved"?"修改內容":st==="draft"?"繼續編輯":st==="rejected"?"修改後重新送審":"編輯"),st==="draft"?h("button",{class:"btn g",onclick:function(){if(confirm("確定要刪除這份草稿嗎？"))deleteDoc(doc(fdb,"submissions",p.id))}},"刪除草稿"):null))}):h("p",{class:"mut"},"你還沒有提交過計畫。")]}
 function review(){var PD=pd();return[h("h2",{},"待審核（"+PD.length+"）"),PD.length?PD.map(function(p){var rs=h("input",{placeholder:"退回原因（退回時必填）"});
 return h("div",{class:"panel"},h("div",{class:"li"},h("b",{},p.title),h("span",{class:"mut"},(p.isEdit?"【修改申請】":"")+p.cat+" · 提案人 "+(p.authorName||"?"))),h("p",{class:"mut",style:"margin:0"},p.summary),
