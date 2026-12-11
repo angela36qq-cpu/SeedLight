@@ -42,7 +42,7 @@ nav button:hover{color:var(--ink)}nav button.on{color:var(--ink);font-weight:700
 .hstat b{display:block;font-size:22px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hstat span{font-size:12.5px;color:var(--mut)}
 @media(max-width:520px){.hstats{border-radius:22px}.hstat{padding:0 10px}.hstat b{font-size:17px}}
 .wave{width:100vw;margin-left:calc(50% - 50vw);height:90px;line-height:0;margin-top:6px}.wave svg{width:100%;height:100%;display:block}.wave path{fill:var(--br)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin:36px 0 8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin:72px 0 8px}
 .hw{border-top:1px solid var(--line);padding-top:20px}.hw i{display:block;font-style:normal;font-size:36px;line-height:1;color:var(--ac);margin-bottom:12px}
 .hw h3{margin:0 0 6px;font-size:18px}.hw p{margin:0;color:var(--mut);font-size:14.5px}
 .sh{margin:64px 0 6px}.sh h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 18px;font-weight:700}
@@ -79,6 +79,20 @@ input[type=checkbox]{width:auto}
 input[type=color]{width:44px;height:40px;padding:3px;border-radius:12px;cursor:pointer;flex:none}
 .cprev{background:var(--solid);border:1px solid var(--line);border-radius:18px;padding:14px}.cprev .vb{margin:0}
 .cs{width:100%;height:auto;display:block;color:var(--ink)}
+.ptt{font-family:var(--serif);font-size:22px;margin:0 0 16px}
+.upd{border:1px solid var(--line);background:var(--solid);border-radius:20px;padding:20px 22px}.pmain .upd+.upd,.bku .upd+.upd{margin-top:14px}
+.uh{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+.utag{background:var(--br);color:var(--bi);padding:2px 12px;border-radius:99px;font-size:12px;font-weight:600}.utag.fb{background:var(--ac);color:#fff}
+.upd h4{margin:0 0 6px;font-family:var(--serif);font-size:19px;line-height:1.4}.upd .pre{color:var(--ink);opacity:.85}
+.uev{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:13.5px}.uev b{color:var(--ac);margin-right:8px}
+.uimg{width:100%;max-height:380px;object-fit:cover;border-radius:14px;margin-top:12px;display:block}
+.uwrap{display:grid;gap:10px}
+.bk{background:var(--sf);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:14px;box-shadow:0 10px 30px rgba(90,70,70,.07);display:grid;gap:16px}
+.bkh{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;cursor:pointer}@media(max-width:700px){.bkh{grid-template-columns:1fr}}
+.bkc{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+.bki{display:grid;gap:8px;padding:4px 8px 4px 0}.bki h3{margin:0;font-size:22px;font-family:var(--serif)}
+.bkm{font-size:14px;color:var(--mut)}.bkm b{color:var(--ink);font-family:var(--serif);font-size:20px}
+.bku{padding:4px 8px 8px;display:grid;gap:12px}.ush{font-size:12px;letter-spacing:.2em;color:var(--mut)}
 .modal{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;overscroll-behavior:contain;background-color:var(--bg);background-image:radial-gradient(900px 620px at 0% 0%,var(--g1),transparent 62%),radial-gradient(800px 620px at 100% 8%,var(--g2),transparent 62%),radial-gradient(900px 700px at 90% 100%,var(--g3),transparent 62%),radial-gradient(700px 520px at 5% 92%,var(--g4),transparent 62%);background-attachment:fixed}.modal.open{display:block}
 .box{width:100%;min-height:100%}
 .pback{position:fixed;left:20px;top:calc(env(safe-area-inset-top,0px) + 16px);z-index:6;border:1px solid rgba(255,255,255,.6);background:var(--sf);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);padding:9px 20px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.14)}
@@ -131,7 +145,7 @@ import{getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,deleteField,query,
 import{firebaseConfig,ADMIN_EMAIL}from"./firebase-config.js";
 var app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app),user=null;
 var me={name:""},isAdmin=false,ready=false,view="browse",cat="全部",draft=null;
-var P=[],PL=[],PDR=[],PDE=[],MY=[],editing=null;function pd(){return PDR.concat(PDE.map(function(e){return Object.assign({},e,e.pendingEdit,{isEdit:true})}))}
+var P=[],PL=[],PDR=[],PDE=[],MY=[],UPD=[],editing=null;function pd(){return PDR.concat(PDE.map(function(e){return Object.assign({},e,e.pendingEdit,{isEdit:true})}))}
 var CATS=["全部","兒童","長者","身障","偏鄉教育","弱勢家庭","動物","環境"],STAGES=["構想","原型","進行中","已有成果"],PAYS=["LINE Pay","信用卡","銀行轉帳","超商繳費"],COL=["#2f7d5b","#f0b429","#e07a5f","#3d85c6","#9b6bb3","#6aa84f"];
 var BT={text:{n:"文字",f:[["h","小標題","i"],["v","內容","t"]]},image:{n:"圖片",f:[["src","圖片","img"],["cap","圖說","i"]]},chart:{n:"圖表",f:[["title","圖表標題","i"],["kind","類型","s"],["rows","資料（每行：名稱,數字）","t"]]},stat:{n:"數字亮點",f:[["n","數字（例：120）","i"],["l","說明（例：位長輩受到陪伴）","i"]]},timeline:{n:"時間軸",f:[["rows","每行：時間,事件","t"]]}};
 var $=function(s){return document.querySelector(s)};
@@ -214,8 +228,9 @@ var head=h("div",{class:"phead"},h("div",{},h("span",{class:"tag"},p.cat),h("spa
 var side=h("aside",{class:"pside"},h("div",{class:"pcard"},h("div",{class:"pamt"},money(r)),h("div",{class:"mut"},"已募集，目標 "+money(p.goal)),h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"pst"},ps(pc+"%","達成率"),ps(String(n),"贊助人次"),ps(d==null?"—":d>0?String(d):"0","剩餘天數")),p.reward?h("div",{class:"prw"},h("b",{},"贊助回報"),p.reward):null),pledge?pledgeForm(p):null);
 var blocks=(p.blocks||[]).map(vb).filter(Boolean);
 var main=h("div",{class:"pmain"},blocks.length?blocks:h("p",{class:"mut",style:"margin:0"},"提案人尚未補充詳細內容。"));
+var us=updsOf(p.id),upl=us.length?h("div",{class:"pmain"},h("h3",{class:"ptt"},"成果與回饋"),us.map(updCard)):null,left=h("div",{style:"display:grid;gap:24px;min-width:0"},main,upl);
 var adm=isAdmin&&p.id&&!p.isEdit?h("button",{class:"pdel",type:"button",onclick:function(){if(confirm("確定要刪除「"+p.title+"」嗎？此動作無法復原。"))deleteDoc(doc(fdb,"submissions",p.id)).then(function(){closeP();toast("已刪除計畫。",true)}).catch(function(e){toast("刪除失敗："+((e&&e.code)||"unknown"))})}},"刪除這個計畫"):null;
-$("#mb").replaceChildren.apply($("#mb"),[back,cov,h("div",{class:"pwrap"},head,h("div",{class:"pgrid"},main,side))].concat(adm?[adm]:[]));
+$("#mb").replaceChildren.apply($("#mb"),[back,cov,h("div",{class:"pwrap"},head,h("div",{class:"pgrid"},left,side))].concat(adm?[adm]:[]));
 var m=$("#md");m.classList.add("open");m.scrollTop=0;if(!(history.state&&history.state.pj))history.pushState({pj:1},"")}
 function closeM(){$("#md").classList.remove("open")}
 function closeP(){if(history.state&&history.state.pj)history.back();else closeM()}
@@ -236,10 +251,10 @@ h("div",{},h("div",{class:"eb"},"公益計畫募資平台"),h("h1",{},"讓善意
 h("div",{class:"hbtns"},h("button",{class:"btn",onclick:function(){document.getElementById("list").scrollIntoView({behavior:"smooth"})}},"瀏覽計畫  →"),h("button",{class:"btn ghost",onclick:function(){go("new")}},"提交我的計畫"))),
 h("div",{class:"hv"},h("div",{class:"blob"}),badge(),h("div",{class:"hstats"},hst(String(P.length),"已發布計畫"),hst(money(tot),"累計贊助意向"),hst(String(PL.length),"贊助人次")))),
 wave(),
-h("section",{class:"how"},[["01","提案人提交","填寫計畫內容、目標金額與回報方式，並可自由加入圖表與圖片。"],["02","平台審核","每個計畫都需經過審核才會公開，降低不實資訊的風險。"],["03","公開募資","支持者瀏覽並贊助，提案人說明資金用途與成果。"]].map(function(x){return h("div",{class:"hw"},h("i",{},x[0]),h("h3",{},x[1]),h("p",{},x[2]))})),
 h("div",{id:"list",class:"sh"},h("div",{class:"eb"},"Projects"),h("h2",{},"募資中的計畫"),h("div",{class:"chips"},CATS.map(function(c){return h("button",{class:"chip"+(c===cat?" on":""),onclick:function(){cat=c;render()}},c)}))),
 L.length?h("div",{class:"grid"},L.map(card)):h("div",{class:"empty"},h("h3",{},"目前還沒有已發布的計畫"),h("p",{class:"mut"},"成為第一個提交計畫的人。"),h("button",{class:"btn",onclick:function(){go("new")}},"提交計畫")),
-h("section",{class:"cta"},h("div",{class:"eb"},"Get involved"),h("h2",{},"你也有想推動的公益計畫嗎？"),h("p",{},"使用 Google 帳號登入後即可提交，審核通過就會公開。"),h("button",{class:"btn",onclick:function(){go("new")}},"提交計畫  →"))]}
+h("section",{class:"cta"},h("div",{class:"eb"},"Get involved"),h("h2",{},"你也有想推動的公益計畫嗎？"),h("p",{},"使用 Google 帳號登入後即可提交，審核通過就會公開。"),h("button",{class:"btn",onclick:function(){go("new")}},"提交計畫  →")),
+h("section",{class:"how"},[["01","提案人提交","填寫計畫內容、目標金額與回報方式，並可自由加入圖表與圖片。"],["02","平台審核","每個計畫都需經過審核才會公開，降低不實資訊的風險。"],["03","公開募資","支持者瀏覽並贊助，提案人說明資金用途與成果。"]].map(function(x){return h("div",{class:"hw"},h("i",{},x[0]),h("h3",{},x[1]),h("p",{},x[2]))}))]}
 function mv(i,d){var j=i+d,b=draft.blocks;if(j<0||j>=b.length)return;var t=b[i];b[i]=b[j];b[j]=t;drawB()}
 function imgField(o,k,mx){var box=h("div"),draw=function(){box.replaceChildren(o[k]?h("img",{src:o[k],class:"thumb",alt:""}):h("span",{class:"mut"},"尚未上傳"),h("input",{type:"file",accept:"image/*",onchange:function(e){var f=e.target.files[0];if(!f)return;shrink(f,mx).then(function(u){o[k]=u;draw()}).catch(function(){box.append(h("p",{class:"err"},"圖片處理失敗或檔案過大，請換一張"))})}}))};draw();return box}
 function shrink(f,mx){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var lim=mx>1000?260000:160000,r=Math.min(1,(mx||1000)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var q=.8,d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}d.length>lim?no():ok(d)};im.onerror=no;im.src=u})}
@@ -275,19 +290,45 @@ h("div",{},h("b",{style:"font-size:14px"},"接受的付款方式"),h("div",{clas
 inp("reward","給贊助者的小回報（選填）",{placeholder:"例：孩子親手寫的感謝信、成果報告、小卡"}),
 h("h3",{style:"margin:6px 0 0"},"詳細內容"),h("p",{class:"mut",style:"margin:0"},"沒有固定格式：需要什麼就加什麼區塊（文字、圖片、圖表…），也可以先套用建議範本。"),
 h("div",{id:"blocks",style:"display:grid;gap:12px"}),h("div",{class:"addbar"},h("b",{style:"font-size:14px"},"新增："),Object.keys(BT).map(function(k){return h("button",{type:"button",class:"btn g",onclick:function(){var b={t:k};if(k==="chart"){b.kind="bar";b.rows=[{l:"項目 1",v:10},{l:"項目 2",v:20}]}d.blocks.push(b);drawB()}},BT[k].n)}),h("button",{type:"button",class:"btn ghost",onclick:function(){d.blocks=[["我們想幫助誰、為什麼"],["受助者的故事"],["我們怎麼做"]].map(function(x){return{t:"text",h:x[0],v:""}}).concat([{t:"chart",title:"資金用途",kind:"pie",rows:[{l:"項目A",v:40},{l:"項目B",v:60}]},{t:"text",h:"如何確保透明",v:""}]);drawB()}},"套用建議範本")),h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},ed&&ed.status==="approved"?"送出修改審核":"送出審核"),ed&&ed.status==="approved"?null:h("button",{class:"btn g",type:"button",onclick:function(){save("draft")}},"儲存草稿")),er,ok);return f}
-function mine(){if(!user)return[loginPanel()];var LB={draft:"草稿",pending:"待審核",approved:"已發布",rejected:"已退回"};return[h("h2",{},"我的提案"),MY.length?MY.slice().sort(function(a,b){return b.at-a.at}).map(function(p){var st=p.status;return h("div",{class:"panel"},h("div",{class:"li"},h("b",{},p.title||"（未命名草稿）"),h("span",{},h("span",{class:"tag"},LB[st]||st),p.hasEdit?h("span",{class:"tag"},"修改審核中"):null)),st==="rejected"?h("p",{class:"err",style:"margin:0"},"退回原因："+(p.reason||"（未填寫）")):null,!p.hasEdit&&p.editNote?h("p",{class:"err",style:"margin:0"},"修改申請被退回："+p.editNote):null,h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn g",onclick:function(){go("new",p)}},st==="approved"?"修改內容":st==="draft"?"繼續編輯":st==="rejected"?"修改後重新送審":"編輯"),st==="draft"?h("button",{class:"btn g",onclick:function(){if(confirm("確定要刪除這份草稿嗎？"))deleteDoc(doc(fdb,"submissions",p.id))}},"刪除草稿"):null))}):h("p",{class:"mut"},"你還沒有提交過計畫。")]}
+function mine(){if(!user)return[loginPanel()];var LB={draft:"草稿",pending:"待審核",approved:"已發布",rejected:"已退回"};return[h("h2",{},"我的提案"),MY.length?MY.slice().sort(function(a,b){return b.at-a.at}).map(function(p){var st=p.status;return h("div",{class:"panel"},h("div",{class:"li"},h("b",{},p.title||"（未命名草稿）"),h("span",{},h("span",{class:"tag"},LB[st]||st),p.hasEdit?h("span",{class:"tag"},"修改審核中"):null)),st==="rejected"?h("p",{class:"err",style:"margin:0"},"退回原因："+(p.reason||"（未填寫）")):null,!p.hasEdit&&p.editNote?h("p",{class:"err",style:"margin:0"},"修改申請被退回："+p.editNote):null,h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn g",onclick:function(){go("new",p)}},st==="approved"?"修改內容":st==="draft"?"繼續編輯":st==="rejected"?"修改後重新送審":"編輯"),st==="approved"?h("button",{class:"btn g",onclick:function(){go("upd",p)}},"成果與回饋"):null,st==="draft"?h("button",{class:"btn g",onclick:function(){if(confirm("確定要刪除這份草稿嗎？"))deleteDoc(doc(fdb,"submissions",p.id))}},"刪除草稿"):null))}):h("p",{class:"mut"},"你還沒有提交過計畫。")]}
 function review(){var PD=pd();return[h("h2",{},"待審核（"+PD.length+"）"),PD.length?PD.map(function(p){var rs=h("input",{placeholder:"退回原因（退回時必填）"});
 return h("div",{class:"panel"},h("div",{class:"li"},h("b",{},p.title),h("span",{class:"mut"},(p.isEdit?"【修改申請】":"")+p.cat+" · 提案人 "+(p.authorName||"?"))),h("p",{class:"mut",style:"margin:0"},p.summary),
 h("div",{class:"li"},h("button",{class:"btn g",onclick:function(){openP(p,false)}},"預覽"),h("button",{class:"btn",onclick:function(){updateDoc(doc(fdb,"submissions",p.id),p.isEdit?Object.assign({},p.pendingEdit,{pendingEdit:deleteField(),hasEdit:false,editNote:deleteField()}):{status:"approved",approvedAt:Date.now()}).then(function(){toast(p.isEdit?"已通過修改。":"已通過並發布。",true)})}},p.isEdit?"通過修改":"通過並發布"),p.isEdit?null:h("button",{class:"btn g",onclick:function(){if(confirm("確定要刪除「"+p.title+"」嗎？此動作無法復原。"))deleteDoc(doc(fdb,"submissions",p.id)).then(function(){toast("已刪除計畫。",true)})}},"刪除")),
 h("div",{class:"li"},rs,h("button",{class:"btn g",onclick:function(){if(!rs.value.trim()){rs.focus();return}updateDoc(doc(fdb,"submissions",p.id),p.isEdit?{pendingEdit:deleteField(),hasEdit:false,editNote:rs.value.trim()}:{status:"rejected",reason:rs.value.trim()}).then(function(){toast("已退回。",true)})}},"退回")))}):h("p",{class:"mut"},"目前沒有等待審核的計畫。")]}
 function render(){var a=$("#app");
-var nav=[["browse","瀏覽計畫"],["new","提交計畫"],["mine","我的提案"]];if(isAdmin)nav.push(["review","審核"+(pd().length?"（"+pd().length+"）":"")]);
+var nav=[["browse","瀏覽計畫"],["new","提交計畫"],["mine","我的提案"],["backed","我贊助的"]];if(isAdmin)nav.push(["review","審核"+(pd().length?"（"+pd().length+"）":"")]);
 $("#nav").replaceChildren.apply($("#nav"),nav.map(function(n){return h("button",{class:view===n[0]?"on":"",onclick:function(){go(n[0])}},n[1])}).concat(user?[h("span",{class:"who"},me.name),h("button",{onclick:function(){signOut(auth)}},"登出")]:[h("button",{class:"btn sm",onclick:signIn},"Google 登入")]));
 if(!ready){return}
 
 if(view==="new"){if(!user){a.dataset.v="";a.replaceChildren(loginPanel());return}if(a.dataset.v==="new")return;a.dataset.v="new";a.replaceChildren(newForm());return}
-a.dataset.v="";a.replaceChildren.apply(a,[].concat.apply([],view==="mine"?mine():view==="review"&&isAdmin?review():browse()))}
+if(view==="upd"){if(a.dataset.v==="upd"){if(window._ur)window._ur();return}a.dataset.v=user?"upd":"";a.replaceChildren.apply(a,updView());return}
+a.dataset.v="";a.replaceChildren.apply(a,[].concat.apply([],view==="mine"?mine():view==="backed"?backed():view==="review"&&isAdmin?review():browse()))}
 function go(v,ed){view=v;editing=ed||null;$("#app").dataset.v="";render()}
+function dstr(t){var d=new Date(t||0);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function updsOf(id){return UPD.filter(function(x){return x.pid===id}).sort(function(a,b){return(b.at||0)-(a.at||0)})}
+function updCard(x){var fb=x.type==="feedback";return h("article",{class:"upd"},h("div",{class:"uh"},h("span",{class:"utag"+(fb?" fb":"")},fb?"給贊助者的回饋":"成果發布"),h("span",{class:"mut"},dstr(x.at)+(x.edited?"（已編輯）":""))),h("h4",{},x.title),x.body?h("p",{class:"pre"},x.body):null,x.event?h("div",{class:"uev"},h("b",{},"活動"),x.event+(x.eventDate?"　"+x.eventDate:"")):null,okUrl(x.image)?h("img",{src:x.image,class:"uimg",alt:""}):null)}
+function backed(){if(!user)return[loginPanel()];var ids={};PL.forEach(function(x){if(x.donorId===user.uid)(ids[x.pid]=ids[x.pid]||[]).push(x)});var L=P.filter(function(p){return ids[p.id]});
+return[h("div",{class:"sh",style:"margin-top:34px"},h("div",{class:"eb"},"My Support"),h("h2",{},"我贊助的計畫"),h("p",{class:"mut",style:"margin:0 0 20px"},"你支持過的計畫，以及提案人發布的成果與回饋。")),
+L.length?h("div",{style:"display:grid;gap:24px"},L.map(function(p){var my=ids[p.id],tot=my.reduce(function(a,x){return a+(+x.amount||0)},0),r=raised(p.id),pc=p.goal?Math.min(100,Math.round(r/p.goal*100)):0,us=updsOf(p.id);
+return h("div",{class:"bk"},h("div",{class:"bkh",onclick:function(){openP(p,true)}},okUrl(p.cover)?h("img",{class:"bkc",src:p.cover,alt:""}):h("div",{class:"bkc ph"},h("span",{},p.cat)),h("div",{class:"bki"},h("div",{},h("span",{class:"tag"},p.cat),h("span",{class:"tag"},p.stage)),h("h3",{},p.title),h("div",{class:"bkm"},"我的贊助　",h("b",{},money(tot)),"　共 "+my.length+" 次"),h("div",{class:"bar"},h("i",{style:"width:"+pc+"%"})),h("div",{class:"meta"},h("span",{},"已募 "+money(r)),h("span",{},pc+"%")))),
+h("div",{class:"bku"},us.length?[h("div",{class:"ush"},"最新成果與回饋"),us.slice(0,2).map(updCard),us.length>2?h("button",{class:"btn g",onclick:function(){openP(p,true)}},"查看全部 "+us.length+" 則"):null]:h("p",{class:"mut",style:"margin:0"},"提案人尚未發布成果或回饋。")))})):h("div",{class:"empty"},h("h3",{},"你還沒有贊助過任何計畫"),h("p",{class:"mut"},"到首頁挑選一個你關心的計畫吧。"),h("button",{class:"btn",onclick:function(){go("browse")}},"瀏覽計畫"))]}
+function updView(){var p=editing;if(!user)return[loginPanel()];if(!p||p.status!=="approved")return[h("div",{class:"empty"},h("h3",{},"請從「我的提案」選擇已發布的計畫"),h("button",{class:"btn",onclick:function(){go("mine")}},"前往我的提案"))];
+var ue=null,u=blankU(),busy=false,fw=h("div",{style:"display:grid;gap:14px"}),list=h("div",{style:"display:grid;gap:18px"}),er=h("p",{class:"err",hidden:true}),ok=h("p",{class:"ok",hidden:true});
+function blankU(){return{type:"result",title:"",body:"",event:"",eventDate:"",image:""}}
+function inp(k,l,a){return h("label",{},l,h("input",Object.assign({value:u[k],oninput:function(e){u[k]=e.target.value}},a||{})))}
+function form(){fw.replaceChildren(h("h3",{style:"margin:0"},ue?"編輯這則內容":"發布新的成果或回饋"),h("div",{class:"kinds"},[["result","成果發布"],["feedback","給贊助者的回饋"]].map(function(x){return h("button",{type:"button",class:"chip"+(u.type===x[0]?" on":""),onclick:function(){u.type=x[0];form()}},x[1])})),
+inp("title","標題",{maxlength:"60",placeholder:"例如：第一場陪讀活動順利完成"}),
+h("label",{},"內容（選填）",h("textarea",{rows:6,placeholder:"想跟大家分享的成果、進度，或給贊助者的話",oninput:function(e){u.body=e.target.value}},u.body)),
+h("div",{class:"row"},inp("event","辦了什麼活動（選填）",{maxlength:"60"}),inp("eventDate","活動日期（選填）",{type:"date"})),
+h("label",{},"圖片（選填）",imgField(u,"image")),
+h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn",type:"button",onclick:save},ue?"儲存修改":"發布"),ue?h("button",{class:"btn g",type:"button",onclick:function(){ue=null;u=blankU();form()}},"取消編輯"):null),er,ok)}
+function save(){if(busy)return;er.hidden=true;if(!u.title.trim()){er.textContent="請填寫標題。";er.hidden=false;return}
+var rec={pid:p.id,authorId:user.uid,type:u.type,title:u.title.trim(),body:u.body.trim(),event:u.event.trim(),eventDate:u.eventDate,image:u.image,at:ue&&ue.at?ue.at:Date.now()};if(ue)rec.edited=Date.now();
+busy=true;ok.textContent="儲存中，請稍候…";ok.hidden=false;
+(ue?updateDoc(doc(fdb,"updates",ue.id),rec):addDoc(collection(fdb,"updates"),rec)).then(function(){go("mine");toast(ue?"已儲存修改。":"已發布。",true)}).catch(function(e){busy=false;ok.hidden=true;er.textContent="儲存失敗："+((e&&e.code)||"unknown")+"（"+((e&&e.message)||"")+"）";er.hidden=false})}
+function drawU(){var us=updsOf(p.id);list.replaceChildren.apply(list,us.length?us.map(function(x){return h("div",{class:"uwrap"},updCard(x),h("div",{class:"li",style:"justify-content:flex-start"},h("button",{class:"btn g",type:"button",onclick:function(){ue=x;u=Object.assign(blankU(),x);form();window.scrollTo({top:0,behavior:"smooth"})}},"編輯"),h("button",{class:"btn g",type:"button",onclick:function(){if(confirm("確定要刪除「"+x.title+"」嗎？此動作無法復原。"))deleteDoc(doc(fdb,"updates",x.id)).then(function(){toast("已刪除。",true)})}},"刪除")))}):[h("p",{class:"mut",style:"margin:0"},"目前還沒有發布任何成果或回饋。")])}
+window._ur=drawU;form();drawU();
+return[h("div",{class:"li",style:"justify-content:flex-start;margin:26px 0 6px"},h("button",{class:"btn g",onclick:function(){go("mine")}},"← 返回我的提案")),h("h2",{style:"margin:10px 0 4px"},"成果與回饋"),h("p",{class:"mut",style:"margin:0"},"計畫："+p.title+"　所有人都能在計畫頁看到這些內容，活動與圖片都可以不填。"),h("div",{class:"panel"},fw),h("h3",{style:"margin:30px 0 12px"},"已發布的內容"),list]}
 function loginPanel(){return h("div",{class:"panel"},h("h2",{style:"margin:0"},"請先登入"),h("p",{class:"mut",style:"margin:0"},"使用 Google 帳號登入後，即可提交計畫與贊助。"),h("button",{class:"btn",onclick:signIn},"使用 Google 登入"))}
 function toast(m,good){var t=$("#toast");t.textContent=m;t.className="show"+(good?" good":"");clearTimeout(window._tt);window._tt=setTimeout(function(){t.className=""},good?4500:12000)}
 function signIn(){var pv=new GoogleAuthProvider();pv.setCustomParameters({prompt:"select_account"});
@@ -297,7 +338,7 @@ var unsubs=[];
 function listen(q,set){unsubs.push(onSnapshot(q,function(sn){set(sn.docs.map(function(d){return Object.assign({id:d.id},d.data())}));render()},function(){}))}
 onAuthStateChanged(auth,function(u){unsubs.forEach(function(f){f()});unsubs=[];user=u;me={id:u?u.uid:null,name:u?(u.displayName||u.email):""};isAdmin=!!u&&u.emailVerified===true&&u.email===ADMIN_EMAIL;MY=[];PDR=[];
 listen(query(collection(fdb,"submissions"),where("status","==","approved")),function(x){P=x});
-listen(collection(fdb,"pledges"),function(x){PL=x});
+listen(collection(fdb,"pledges"),function(x){PL=x});listen(collection(fdb,"updates"),function(x){UPD=x});
 if(u)listen(query(collection(fdb,"submissions"),where("authorId","==",u.uid)),function(x){MY=x});if(isAdmin){listen(query(collection(fdb,"submissions"),where("status","==","pending")),function(x){PDR=x});listen(query(collection(fdb,"submissions"),where("hasEdit","==",true)),function(x){PDE=x})}
 if(view==="review"&&!isAdmin)view="browse";ready=true;render()});
 render();
